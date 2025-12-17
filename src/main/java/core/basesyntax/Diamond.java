@@ -5,7 +5,7 @@ import java.io.PrintStream;
 public class Diamond {
 
     public static void drawDiamond(int maxSize, PrintStream stream) {
-        for (int row = 1; row <= maxSize; row++) {
+        for (int row = 1, dir = 1; row > 0; row += dir) {
             for (int space = 0; space < maxSize - row; space++) {
                 stream.print(" ");
             }
@@ -13,15 +13,10 @@ public class Diamond {
                 stream.print(row == star ? "*" : "* ");
             }
             stream.println();
-        }
-        for (int rowInverse = maxSize - 1; rowInverse >= 1; rowInverse--) {
-            for (int space = 0; space < maxSize - rowInverse; space++) {
-                stream.print(" ");
+
+            if (row == maxSize) {
+                dir = -1;
             }
-            for (int star = 1; star <= rowInverse; star++) {
-                stream.print(rowInverse == star ? "*" : "* ");
-            }
-            stream.print(rowInverse == 1 ? "" : "\n");
         }
     }
 
